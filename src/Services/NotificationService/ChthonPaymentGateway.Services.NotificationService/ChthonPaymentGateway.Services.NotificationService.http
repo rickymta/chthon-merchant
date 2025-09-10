@@ -1,0 +1,6 @@
+@ChthonPaymentGateway.Services.NotificationService_HostAddress = http://localhost:5034
+
+GET {{ChthonPaymentGateway.Services.NotificationService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

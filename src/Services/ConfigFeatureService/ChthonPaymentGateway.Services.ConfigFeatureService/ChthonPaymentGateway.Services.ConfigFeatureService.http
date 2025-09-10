@@ -1,0 +1,6 @@
+@ChthonPaymentGateway.Services.ConfigFeatureService_HostAddress = http://localhost:5109
+
+GET {{ChthonPaymentGateway.Services.ConfigFeatureService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

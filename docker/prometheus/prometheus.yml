@@ -1,0 +1,125 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  # - "first_rules.yml"
+  # - "second_rules.yml"
+
+scrape_configs:
+  # Prometheus self-monitoring
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # .NET microservices monitoring
+  - job_name: 'merchant-service'
+    static_configs:
+      - targets: ['host.docker.internal:5001']
+    metrics_path: '/metrics'
+    scrape_interval: 30s
+
+  - job_name: 'order-service'
+    static_configs:
+      - targets: ['host.docker.internal:5002']
+    metrics_path: '/metrics'
+    scrape_interval: 30s
+
+  - job_name: 'payment-service'
+    static_configs:
+      - targets: ['host.docker.internal:5003']
+    metrics_path: '/metrics'
+    scrape_interval: 30s
+
+  - job_name: 'checkout-service'
+    static_configs:
+      - targets: ['host.docker.internal:5004']
+    metrics_path: '/metrics'
+    scrape_interval: 30s
+
+  - job_name: 'wallet-service'
+    static_configs:
+      - targets: ['host.docker.internal:5005']
+    metrics_path: '/metrics'
+    scrape_interval: 30s
+
+  - job_name: 'ledger-service'
+    static_configs:
+      - targets: ['host.docker.internal:5006']
+    metrics_path: '/metrics'
+    scrape_interval: 30s
+
+  - job_name: 'settlement-service'
+    static_configs:
+      - targets: ['host.docker.internal:5007']
+    metrics_path: '/metrics'
+    scrape_interval: 30s
+
+  - job_name: 'dispute-service'
+    static_configs:
+      - targets: ['host.docker.internal:5008']
+    metrics_path: '/metrics'
+    scrape_interval: 30s
+
+  - job_name: 'notification-service'
+    static_configs:
+      - targets: ['host.docker.internal:5009']
+    metrics_path: '/metrics'
+    scrape_interval: 30s
+
+  - job_name: 'analytics-service'
+    static_configs:
+      - targets: ['host.docker.internal:5010']
+    metrics_path: '/metrics'
+    scrape_interval: 30s
+
+  - job_name: 'audit-service'
+    static_configs:
+      - targets: ['host.docker.internal:5011']
+    metrics_path: '/metrics'
+    scrape_interval: 30s
+
+  - job_name: 'risk-service'
+    static_configs:
+      - targets: ['host.docker.internal:5012']
+    metrics_path: '/metrics'
+    scrape_interval: 30s
+
+  - job_name: 'reporting-service'
+    static_configs:
+      - targets: ['host.docker.internal:5013']
+    metrics_path: '/metrics'
+    scrape_interval: 30s
+
+  - job_name: 'compliance-service'
+    static_configs:
+      - targets: ['host.docker.internal:5014']
+    metrics_path: '/metrics'
+    scrape_interval: 30s
+
+  - job_name: 'api-gateway'
+    static_configs:
+      - targets: ['host.docker.internal:5000']
+    metrics_path: '/metrics'
+    scrape_interval: 30s
+
+  # Infrastructure monitoring
+  - job_name: 'mysql-exporter'
+    static_configs:
+      - targets: ['mysql-exporter:9104']
+    scrape_interval: 30s
+
+  - job_name: 'mongodb-exporter'
+    static_configs:
+      - targets: ['mongodb-exporter:9216']
+    scrape_interval: 30s
+
+  - job_name: 'redis-exporter'
+    static_configs:
+      - targets: ['redis-exporter:9121']
+    scrape_interval: 30s
+
+  - job_name: 'kafka-exporter'
+    static_configs:
+      - targets: ['kafka-exporter:9308']
+    scrape_interval: 30s

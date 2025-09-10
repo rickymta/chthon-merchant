@@ -1,0 +1,6 @@
+@ChthonPaymentGateway.Services.AuditLogService_HostAddress = http://localhost:5143
+
+GET {{ChthonPaymentGateway.Services.AuditLogService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

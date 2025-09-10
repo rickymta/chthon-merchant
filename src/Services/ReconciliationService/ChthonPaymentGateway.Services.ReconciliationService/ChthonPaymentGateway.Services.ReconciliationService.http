@@ -1,0 +1,6 @@
+@ChthonPaymentGateway.Services.ReconciliationService_HostAddress = http://localhost:5081
+
+GET {{ChthonPaymentGateway.Services.ReconciliationService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

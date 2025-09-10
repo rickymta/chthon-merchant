@@ -1,0 +1,6 @@
+@ChthonPaymentGateway.Services.PaymentVaultService_HostAddress = http://localhost:5139
+
+GET {{ChthonPaymentGateway.Services.PaymentVaultService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
